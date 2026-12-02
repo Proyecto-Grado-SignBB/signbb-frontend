@@ -144,6 +144,15 @@ describe('SesionService', () => {
     expect(servicio.usuario()?.id).toBe(7);
   });
 
+  it('una sesión guardada con el rol anterior MEDICO_SUPERVISOR se lee como MEDICO_CURADOR', () => {
+    const antigua = sesionDePrueba();
+    (antigua.usuario as { rol: string }).rol = 'MEDICO_SUPERVISOR';
+    localStorage.setItem(CLAVE, JSON.stringify(antigua));
+    const servicio = crear();
+    expect(servicio.usuario()?.rol).toBe('MEDICO_CURADOR');
+    expect(servicio.tieneRol('MEDICO_CURADOR')).toBeTrue();
+  });
+
   it('descarta al arrancar una sesión vencida o dañada', () => {
     localStorage.setItem(CLAVE, JSON.stringify(sesionDePrueba('MEDICO', -1)));
     expect(crear().autenticado()).toBeFalse();
@@ -224,11 +233,11 @@ describe('SesionService', () => {
   });
 
   it('tieneRol compara con el rol de la cuenta', () => {
-    localStorage.setItem(CLAVE, JSON.stringify(sesionDePrueba('MEDICO_SUPERVISOR')));
+    localStorage.setItem(CLAVE, JSON.stringify(sesionDePrueba('MEDICO_CURADOR')));
     const servicio = crear();
-    expect(servicio.tieneRol('MEDICO', 'MEDICO_SUPERVISOR')).toBeTrue();
+    expect(servicio.tieneRol('MEDICO', 'MEDICO_CURADOR')).toBeTrue();
     expect(servicio.tieneRol('PADRE')).toBeFalse();
     servicio.salir();
-    expect(servicio.tieneRol('MEDICO_SUPERVISOR')).toBeFalse();
+    expect(servicio.tieneRol('MEDICO_CURADOR')).toBeFalse();
   });
 });

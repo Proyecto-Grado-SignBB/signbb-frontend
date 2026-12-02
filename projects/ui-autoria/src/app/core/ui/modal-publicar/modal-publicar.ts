@@ -34,7 +34,7 @@ export class ModalPublicarComponent {
   @Input() republicar = false;
   /** true si el subgrafo tiene base de reglas: se revisa y se publica junto con el grafo. */
   @Input() publicaReglas = false;
-  /** true si publica directamente el supervisor, sin pasar por revisión. */
+  /** true si publica directamente el curador, sin pasar por revisión. */
   @Input() directo = false;
 
   /** Emite cuando el usuario confirma el envío. */

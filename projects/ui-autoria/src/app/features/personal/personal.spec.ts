@@ -18,11 +18,11 @@ const ANA: UsuarioDTO = {
   activo: true
 };
 
-const SUPERVISOR: UsuarioDTO = {
+const CURADOR: UsuarioDTO = {
   id: 99,
-  nombre: 'Dr. Supervisor',
-  correo: 'supervisor@signbb.local',
-  rol: 'MEDICO_SUPERVISOR',
+  nombre: 'Dr. Curador',
+  correo: 'curador@signbb.local',
+  rol: 'MEDICO_CURADOR',
   institucion: 'SignBB',
   activo: true
 };
@@ -53,7 +53,7 @@ describe('PersonalComponent', () => {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id: 99, nombre: 'Dra. Camila Torres', correo: 'supervisor@signbb.local', rol: 'MEDICO_SUPERVISOR', institucion: 'SignBB', activo: true }
+      usuario: { id: 99, nombre: 'Dra. Camila Torres', correo: 'curador@signbb.local', rol: 'MEDICO_CURADOR', institucion: 'SignBB', activo: true }
     }));
     await TestBed.configureTestingModule({
       imports: [PersonalComponent],
@@ -68,7 +68,7 @@ describe('PersonalComponent', () => {
     fixture = TestBed.createComponent(PersonalComponent);
     el = fixture.nativeElement;
     fixture.detectChanges();
-    http.expectOne(BASE).flush([ANA, SUPERVISOR]);
+    http.expectOne(BASE).flush([ANA, CURADOR]);
     fixture.detectChanges();
   });
 
@@ -79,7 +79,7 @@ describe('PersonalComponent', () => {
 
   it('lista solo médicos y busca por nombre', async () => {
     expect(el.textContent).toContain('Dra. Ana Martínez');
-    expect(el.textContent).not.toContain('Dr. Supervisor');
+    expect(el.textContent).not.toContain('Dr. Curador');
 
     const buscar = el.querySelector<HTMLInputElement>('input[type="search"]')!;
     buscar.value = 'ana';

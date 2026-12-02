@@ -75,7 +75,7 @@ describe('IngresoComponent', () => {
   it('sin ?volver= lleva al tablero', async () => {
     await abrir();
     await ingresar('a@signbb.local', 'clave-larga');
-    http.expectOne(`${environment.apiUrl}/auth/login`).flush(sesion('MEDICO_SUPERVISOR'));
+    http.expectOne(`${environment.apiUrl}/auth/login`).flush(sesion('MEDICO_CURADOR'));
     await harness.fixture.whenStable();
 
     expect(TestBed.inject(Router).url).toBe('/subgrafos');

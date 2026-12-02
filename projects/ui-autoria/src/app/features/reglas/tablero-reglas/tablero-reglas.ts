@@ -14,7 +14,7 @@ import { ResumenBaseReglaDTO } from '../../../models/regla.model';
  * permite crear una nueva eligiendo el subgrafo con el que trabaja. Eliminar
  * una base se confirma en un diálogo propio (solo si nunca se publicó).
  *
- * Cada médico, incluido el supervisor, ve únicamente las bases que creó.
+ * Cada médico, incluido el curador, ve únicamente las bases que creó.
  */
 @Component({
   selector: 'app-tablero-reglas',

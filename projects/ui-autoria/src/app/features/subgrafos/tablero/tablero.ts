@@ -21,7 +21,7 @@ import {
  * donde se ofrecerá) y el nombre para la familia, que es la opción que verá
  * la cuidadora. Eliminar un borrador se confirma en un diálogo propio.
  *
- * Cada médico, incluido el supervisor, ve únicamente los subgrafos que creó.
+ * Cada médico, incluido el curador, ve únicamente los subgrafos que creó.
  */
 @Component({
   selector: 'app-tablero',

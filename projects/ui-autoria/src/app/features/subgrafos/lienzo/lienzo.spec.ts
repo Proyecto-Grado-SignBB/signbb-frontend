@@ -109,7 +109,7 @@ describe('LienzoComponent: revisión', () => {
 
     boton('Enviar a revisión')!.click();
     harness.detectChanges();
-    expect(el.querySelector('app-modal-publicar')!.textContent).toContain('Un supervisor lo revisará');
+    expect(el.querySelector('app-modal-publicar')!.textContent).toContain('Un curador lo revisará');
     http.expectNone(`${BASE}/subgrafos/7/enviar-revision`);
 
     el.querySelector<HTMLElement>('.panel-foot app-boton:last-child button')!.click();
@@ -164,11 +164,11 @@ describe('LienzoComponent: revisión', () => {
     expect(el.querySelector('button.mas')).toBeTruthy();
   });
 
-  it('si el supervisor lo rechazó, muestra su comentario', async () => {
+  it('si el curador lo rechazó, muestra su comentario', async () => {
     await abrir({ ...BORRADOR, comentarioRevision: 'Agrega qué hacer si el bebé no come.' });
 
     const aviso = el.querySelector('.comentario-revision')!;
-    expect(aviso.textContent).toContain('El supervisor pidió cambios');
+    expect(aviso.textContent).toContain('El curador pidió cambios');
     expect(aviso.textContent).toContain('Agrega qué hacer si el bebé no come.');
   });
 
@@ -206,11 +206,11 @@ describe('LienzoComponent: subgrafo de otro médico', () => {
     puedeDescartar: false, comentarioRevision: null, revisadoEn: null
   };
 
-  function ingresarComo(id: number, rol: 'MEDICO' | 'MEDICO_SUPERVISOR'): void {
+  function ingresarComo(id: number, rol: 'MEDICO' | 'MEDICO_CURADOR'): void {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id, nombre: 'Dr. Supervisor', correo: 's@signbb.local', rol, institucion: 'SignBB', activo: true }
+      usuario: { id, nombre: 'Dr. Curador', correo: 's@signbb.local', rol, institucion: 'SignBB', activo: true }
     }));
   }
 
@@ -246,8 +246,8 @@ describe('LienzoComponent: subgrafo de otro médico', () => {
     localStorage.removeItem(CLAVE_SESION_AUTORIA);
   });
 
-  it('el supervisor lo ve con su autor, en solo lectura', async () => {
-    ingresarComo(99, 'MEDICO_SUPERVISOR');
+  it('el curador lo ve con su autor, en solo lectura', async () => {
+    ingresarComo(99, 'MEDICO_CURADOR');
     await abrir(DE_ANA);
 
     expect(el.querySelector('[data-ref="autor"]')!.textContent).toContain('Creado por Dra. Ana Médica · Fundación Canguro');
@@ -261,8 +261,8 @@ describe('LienzoComponent: subgrafo de otro médico', () => {
     expect(el.querySelector('app-panel-nodo')).toBeNull();
   });
 
-  it('en revisión, el supervisor no ve «Retirar de revisión» y se le indica cómo decidir', async () => {
-    ingresarComo(99, 'MEDICO_SUPERVISOR');
+  it('en revisión, el curador no ve «Retirar de revisión» y se le indica cómo decidir', async () => {
+    ingresarComo(99, 'MEDICO_CURADOR');
     await abrir({ ...DE_ANA, estado: 'EN_REVISION' });
 
     expect(el.querySelector('[data-ref="aviso-ajeno"]')!.textContent).toContain('apruébalo o recházalo');
@@ -280,7 +280,7 @@ describe('LienzoComponent: subgrafo de otro médico', () => {
   });
 });
 
-describe('LienzoComponent: publicación directa del supervisor', () => {
+describe('LienzoComponent: publicación directa del curador', () => {
   let http: HttpTestingController;
   let harness: RouterTestingHarness;
   let el: HTMLElement;
@@ -292,18 +292,18 @@ describe('LienzoComponent: publicación directa del supervisor', () => {
 
   const BORRADOR: SubgrafoDTO = {
     id: 7, grafoId: 'grafo_ictericia', nombre: 'Ictericia en la piel', puenteId: 'puente_piel',
-    categoria: 'piel', etiquetaOpcion: 'Piel u ojos amarillos', autor: 'Dra. Supervisora',
+    categoria: 'piel', etiquetaOpcion: 'Piel u ojos amarillos', autor: 'Dra. Curadora',
     institucion: 'Fundación Canguro', autorId: 7, estado: 'BORRADOR', inicio: 'p1', nodos: [PREGUNTA],
     avisos: [], creadoEn: '2026-10-10T10:00:00Z', actualizadoEn: '2026-10-10T10:00:00Z',
     publicadoEn: null, puedeDescartar: false, comentarioRevision: null, revisadoEn: null
   };
   const PUBLICADO: SubgrafoDTO = { ...BORRADOR, estado: 'PUBLICADO', publicadoEn: '2026-10-11T10:00:00Z' };
 
-  function ingresarComoSupervisora(): void {
+  function ingresarComoCuradora(): void {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id: 7, nombre: 'Dra. Supervisora', correo: 's@signbb.local', rol: 'MEDICO_SUPERVISOR', institucion: 'SignBB', activo: true }
+      usuario: { id: 7, nombre: 'Dra. Curadora', correo: 's@signbb.local', rol: 'MEDICO_CURADOR', institucion: 'SignBB', activo: true }
     }));
   }
 
@@ -340,7 +340,7 @@ describe('LienzoComponent: publicación directa del supervisor', () => {
   });
 
   it('en su propio borrador ve «Publicar» y no «Enviar a revisión»', async () => {
-    ingresarComoSupervisora();
+    ingresarComoCuradora();
     await abrir(BORRADOR);
 
     expect(boton('Publicar')).toBeTruthy();
@@ -348,7 +348,7 @@ describe('LienzoComponent: publicación directa del supervisor', () => {
   });
 
   it('publica directamente y llama al endpoint', async () => {
-    ingresarComoSupervisora();
+    ingresarComoCuradora();
     await abrir(BORRADOR);
 
     boton('Publicar')!.click();
@@ -367,14 +367,14 @@ describe('LienzoComponent: publicación directa del supervisor', () => {
   });
 
   it('si ya está publicado sin cambios, «Publicar» queda deshabilitado', async () => {
-    ingresarComoSupervisora();
+    ingresarComoCuradora();
     await abrir(PUBLICADO, [{ id: 3, grafoId: 'grafo_ictericia', estado: 'PUBLICADO' }]);
 
     expect(boton('Publicado')!.disabled).toBeTrue();
   });
 
   it('si solo cambiaron las reglas, deja publicar', async () => {
-    ingresarComoSupervisora();
+    ingresarComoCuradora();
     await abrir(PUBLICADO, [{ id: 3, grafoId: 'grafo_ictericia', estado: 'CAMBIOS_SIN_PUBLICAR' }]);
 
     expect(boton('Publicar')!.disabled).toBeFalse();

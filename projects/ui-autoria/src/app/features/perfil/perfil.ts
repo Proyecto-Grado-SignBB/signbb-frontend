@@ -9,7 +9,7 @@ import { ETIQUETA_ROL, iniciales } from '../../core/sesion/sesion';
  * Pantalla 8: perfil del médico de la sesión. Los datos de la cuenta vienen
  * de `GET /auth/yo` (mientras carga, se muestran los de la sesión) y los
  * conteos son de los subgrafos de los que es autor. Solo lectura: las cuentas
- * las administra un supervisor.
+ * las administra un curador.
  */
 @Component({
   selector: 'app-perfil',
@@ -58,7 +58,7 @@ export class PerfilComponent implements OnInit {
     });
     this.autoria.listar().subscribe({
       next: todos => {
-        // Un supervisor recibe todos los subgrafos: el perfil cuenta solo los suyos.
+        // Un curador recibe todos los subgrafos: el perfil cuenta solo los suyos.
         const subgrafos = todos.filter(g => g.autorId === this.cuenta()?.id);
         const publicados = subgrafos.filter(g => g.publicadoEn !== null);
         this.conteoPublicados.set(publicados.length);

@@ -8,7 +8,7 @@ export type SeccionAutoria = 'subgrafos' | 'reglas' | 'revision' | 'personal' | 
 
 /**
  * Navegación lateral del panel de autoría. Los médicos ven subgrafos, reglas
- * y perfil; los supervisores ven además revisión y personal. El nombre y la
+ * y perfil; los curadores ven además revisión y personal. El nombre y la
  * institución salen de la sesión; «Cerrar sesión» la cierra y vuelve al ingreso.
  */
 @Component({
@@ -26,8 +26,8 @@ export class SidebarAutoriaComponent {
   /** Qué ítem del menú se resalta como activo. */
   @Input() seccionActiva: SeccionAutoria = 'subgrafos';
 
-  /** True si la cuenta es de médico supervisor. */
-  protected readonly esSupervisor = computed(() => this.sesion.tieneRol('MEDICO_SUPERVISOR'));
+  /** True si la cuenta es de médico curador. */
+  protected readonly esCurador = computed(() => this.sesion.tieneRol('MEDICO_CURADOR'));
   /** Revisiones pendientes para el badge. */
   protected readonly pendientes = this.revisiones.pendientes;
 

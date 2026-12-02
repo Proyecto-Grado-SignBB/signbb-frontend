@@ -8,7 +8,7 @@ import {
 } from '../../../../models/lienzo.model';
 
 /**
- * Detalle de un nodo en solo lectura, para el supervisor. Muestra el texto,
+ * Detalle de un nodo en solo lectura, para el curador. Muestra el texto,
  * las imágenes de apoyo y las respuestas con su gravedad. No muestra el
  * destino de cada respuesta ni ofrece acciones de edición.
  */

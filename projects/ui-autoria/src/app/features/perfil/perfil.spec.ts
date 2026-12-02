@@ -8,7 +8,7 @@ import { CLAVE_SESION_AUTORIA, proveerSesion } from '../../core/sesion/sesion';
 import { ResumenSubgrafoDTO } from '../../models/lienzo.model';
 import { PerfilComponent } from './perfil';
 
-const ANA = { id: 7, nombre: 'Dra. Ana Médica', correo: 'a@signbb.local', rol: 'MEDICO_SUPERVISOR' as const,
+const ANA = { id: 7, nombre: 'Dra. Ana Médica', correo: 'a@signbb.local', rol: 'MEDICO_CURADOR' as const,
   institucion: 'Fundación Canguro', activo: true };
 
 function subgrafo(id: number, autorId: number | null, publicadoEn: string | null): ResumenSubgrafoDTO {
@@ -49,7 +49,7 @@ describe('PerfilComponent', () => {
 
     const texto = (fixture.nativeElement as HTMLElement).textContent!;
     expect(texto).toContain('Dra. Ana María');
-    expect(texto).toContain('Médico supervisor');
+    expect(texto).toContain('Médico curador');
     expect(texto).toContain('a@signbb.local');
     const stats = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.stat b')].map(b => b.textContent?.trim());
     expect(stats.slice(0, 2)).toEqual(['1', '1']);

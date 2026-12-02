@@ -101,7 +101,7 @@ describe('DetalleRevisionComponent', () => {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id: 99, nombre: 'Dra. Supervisora', correo: 's@signbb.local', rol: 'MEDICO_SUPERVISOR', institucion: 'SignBB', activo: true }
+      usuario: { id: 99, nombre: 'Dra. Curadora', correo: 's@signbb.local', rol: 'MEDICO_CURADOR', institucion: 'SignBB', activo: true }
     }));
     await TestBed.configureTestingModule({
       imports: [DetalleRevisionComponent],
@@ -253,7 +253,7 @@ describe('DetalleRevisionComponent: modo publicado', () => {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id: 99, nombre: 'Dra. Supervisora', correo: 's@signbb.local', rol: 'MEDICO_SUPERVISOR', institucion: 'SignBB', activo: true }
+      usuario: { id: 99, nombre: 'Dra. Curadora', correo: 's@signbb.local', rol: 'MEDICO_CURADOR', institucion: 'SignBB', activo: true }
     }));
     await TestBed.configureTestingModule({
       imports: [DetalleRevisionComponent],

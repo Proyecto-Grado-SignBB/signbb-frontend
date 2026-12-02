@@ -89,7 +89,7 @@ export class EditorReglasComponent implements OnInit {
   /** True si el subgrafo está en revisión: sus reglas tampoco se editan. */
   protected readonly enRevision = computed(() => this.estadoSubgrafo() === 'EN_REVISION');
   private readonly sesion = inject(SesionService);
-  /** True si la base es de otro médico (la abre el supervisor): solo se ve. */
+  /** True si la base es de otro médico (la abre el curador): solo se ve. */
   protected readonly ajena = computed(() => {
     const b = this.base();
     return b !== null && esAjeno(b.autorId, this.sesion.usuario());

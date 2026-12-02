@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { NuevoUsuarioRequest, UsuarioDTO } from '../../models/usuario.model';
 
-/** Cliente HTTP de las cuentas clínicas (`/api/usuarios`, solo supervisor). */
+/** Cliente HTTP de las cuentas clínicas (`/api/usuarios`, solo curador). */
 @Injectable({ providedIn: 'root' })
 export class UsuariosService {
 
@@ -12,7 +12,7 @@ export class UsuariosService {
 
   constructor(private http: HttpClient) { }
 
-  /** Lista médicos y supervisores, por nombre. */
+  /** Lista médicos y curadores, por nombre. */
   listar(): Observable<UsuarioDTO[]> {
     return this.http.get<UsuarioDTO[]>(this.base);
   }

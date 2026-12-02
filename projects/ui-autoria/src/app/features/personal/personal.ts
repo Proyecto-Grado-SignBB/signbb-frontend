@@ -12,7 +12,7 @@ import { NuevoUsuarioRequest, UsuarioDTO } from '../../models/usuario.model';
 /**
  * Administración de médicos: lista las cuentas MEDICO, permite buscar por
  * nombre, crear cuentas nuevas y activarlas o desactivarlas. Las cuentas de
- * supervisor no se listan aquí.
+ * curador no se listan aquí.
  */
 @Component({
   selector: 'app-personal',
