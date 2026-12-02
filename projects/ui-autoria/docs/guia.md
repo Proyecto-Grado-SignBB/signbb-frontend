@@ -1,8 +1,8 @@
 # Guía de `ui-autoria`
 
 Aplicación del **médico**: arma subgrafos clínicos en un lienzo, ve los avisos y
-los envía a revisión. Cuando un supervisor los aprueba, se publican y la
-cuidadora los puede recorrer. El **médico supervisor** puede publicar
+los envía a revisión. Cuando un curador los aprueba, se publican y la
+cuidadora los puede recorrer. El **médico curador** puede publicar
 directamente sus propios subgrafos, sin enviarlos a revisión.
 
 ## Arquitectura
@@ -17,8 +17,8 @@ directamente sus propios subgrafos, sin enviarlos a revisión.
   `modal-publicar`).
 - **Ingreso y sesión** en `features/ingreso/` y `core/sesion/`: el médico
   ingresa con correo y contraseña (no hay registro: las cuentas las crea un
-  supervisor). Todas las rutas menos `/ingresar` piden sesión de `MEDICO` o
-  `MEDICO_SUPERVISOR`; la sesión se guarda en `localStorage`
+  curador). Todas las rutas menos `/ingresar` piden sesión de `MEDICO` o
+  `MEDICO_CURADOR`; la sesión se guarda en `localStorage`
   (`signbb.autoria.sesion`). El servicio, el interceptor y el guard vienen de
   `ui-compartida`.
 - **Autor**: el back lo toma de la sesión. El tablero, el perfil y la barra
@@ -26,16 +26,16 @@ directamente sus propios subgrafos, sin enviarlos a revisión.
   `institucion`.
 - **Revisión**: en el lienzo, «Enviar a revisión» (`modal-publicar`, con los
   mismos avisos bloqueantes) manda el subgrafo y su base de reglas al
-  supervisor. Se puede enviar si no está publicado, o si lo está pero sus
+  curador. Se puede enviar si no está publicado, o si lo está pero sus
   reglas tienen cambios sin publicar. En `EN_REVISION` el lienzo y el editor de
   reglas quedan en solo lectura y aparece «Retirar de revisión». Si el
-  supervisor lo rechazó, arriba sale su comentario.
-- **Publicación directa del supervisor**: si el autor es `MEDICO_SUPERVISOR`,
+  curador lo rechazó, arriba sale su comentario.
+- **Publicación directa del curador**: si el autor es `MEDICO_CURADOR`,
   el lienzo muestra «Publicar» en lugar de «Enviar a revisión». Publica el
   subgrafo y su base de reglas en una sola acción, sin revisión, desde
   `BORRADOR`, `CAMBIOS_SIN_PUBLICAR` o cuando solo cambiaron las reglas de un
   subgrafo ya publicado. Solo puede publicar sus propios grafos.
-- **Vista del supervisor**: el back le lista al supervisor los subgrafos y las
+- **Vista del curador**: el back le lista al curador los subgrafos y las
   bases de todos. Los tableros los separan con `esAjeno` (`core/sesion/`): los
   propios arriba y, aparte, «De otros médicos» con «Por {autor}» (los que están
   en revisión primero) y sin «Eliminar». El lienzo muestra siempre «Creado por

@@ -6,13 +6,13 @@ import { environment } from '../../../environments/environment';
 export const CLAVE_SESION_AUTORIA = 'signbb.autoria.sesion';
 
 /** Roles que pueden usar la app de autoría. */
-export const ROLES_AUTORIA: Rol[] = ['MEDICO', 'MEDICO_SUPERVISOR'];
+export const ROLES_AUTORIA: Rol[] = ['MEDICO', 'MEDICO_CURADOR'];
 
 /** Texto legible de cada rol. */
 export const ETIQUETA_ROL: Record<Rol, string> = {
   PADRE: 'Padre o acudiente',
   MEDICO: 'Médico autor',
-  MEDICO_SUPERVISOR: 'Médico supervisor'
+  MEDICO_CURADOR: 'Médico curador'
 };
 
 /** Configuración de la sesión compartida para esta app; también la usan las specs. */
@@ -35,7 +35,7 @@ export function iniciales(nombre: string): string {
 }
 
 /**
- * True si el borrador es de otro médico: solo lo ve el supervisor, y en solo
+ * True si el borrador es de otro médico: solo lo ve el curador, y en solo
  * lectura. Un borrador viejo sin autor también cuenta como ajeno. Sin sesión
  * (las specs que no la siembran) nada es ajeno.
  */

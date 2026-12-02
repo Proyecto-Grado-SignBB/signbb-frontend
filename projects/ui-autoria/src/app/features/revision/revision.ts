@@ -19,7 +19,7 @@ import { ResumenBaseReglaDTO } from '../../models/regla.model';
 type VistaRevision = 'pendientes' | 'publicados';
 
 /**
- * Sección de revisión del supervisor. Tiene dos vistas:
+ * Sección de revisión del curador. Tiene dos vistas:
  * - «Pendientes»: subgrafos que otros médicos enviaron a revisión.
  * - «Publicados»: contenido que las familias ya ven, para consultarlo y
  *   despublicarlo (junto con su base de reglas).
@@ -48,7 +48,7 @@ export class RevisionComponent implements OnInit {
 
   /** Revisiones pendientes. */
   protected readonly revisiones = signal<ResumenSubgrafoDTO[]>([]);
-  /** Todos los subgrafos que puede ver el supervisor, para la vista de publicados. */
+  /** Todos los subgrafos que puede ver el curador, para la vista de publicados. */
   private readonly subgrafos = signal<ResumenSubgrafoDTO[]>([]);
   /** Bases de reglas, para saber cuáles tienen reglas y cuántas. */
   private readonly bases = signal<ResumenBaseReglaDTO[]>([]);

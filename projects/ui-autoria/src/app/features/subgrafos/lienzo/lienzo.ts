@@ -40,9 +40,9 @@ import {
  * Cada operación va al backend, que devuelve el borrador completo, y el
  * lienzo se vuelve a distribuir con {@link distribuir}.
  *
- * El médico no publica: envía el subgrafo a revisión y un supervisor lo
+ * El médico no publica: envía el subgrafo a revisión y un curador lo
  * aprueba o lo rechaza con un comentario. Mientras está en revisión el lienzo
- * queda en solo lectura, hasta que lo retire o el supervisor responda.
+ * queda en solo lectura, hasta que lo retire o el curador responda.
  */
 @Component({
   selector: 'app-lienzo',
@@ -90,7 +90,7 @@ export class LienzoComponent implements OnInit {
 
   /** True si el modal de enviar a revisión o publicar está abierto. */
   protected readonly mostrarEnviar = signal(false);
-  /** True si el modal abierto publica directamente (supervisor) en vez de enviar a revisión. */
+  /** True si el modal abierto publica directamente (curador) en vez de enviar a revisión. */
   protected readonly publicacionDirecta = signal(false);
   /** True mientras se envía a revisión o se publica. */
   protected readonly enviando = signal(false);
@@ -104,12 +104,12 @@ export class LienzoComponent implements OnInit {
   protected readonly baseId = signal<number | null>(null);
   /** Estado de la base de reglas del subgrafo, o null si no tiene. */
   protected readonly estadoBase = signal<EstadoBorrador | null>(null);
-  /** True si el subgrafo espera la respuesta de un supervisor: no se edita. */
+  /** True si el subgrafo espera la respuesta de un curador: no se edita. */
   protected readonly enRevision = computed(() => this.subgrafo()?.estado === 'EN_REVISION');
   private readonly sesion = inject(SesionService);
-  /** True si el usuario es médico supervisor: publica directamente sus grafos. */
-  protected readonly esSupervisor = computed(() => this.sesion.tieneRol('MEDICO_SUPERVISOR'));
-  /** True si el subgrafo es de otro médico (lo abre el supervisor): solo se ve. */
+  /** True si el usuario es médico curador: publica directamente sus grafos. */
+  protected readonly esCurador = computed(() => this.sesion.tieneRol('MEDICO_CURADOR'));
+  /** True si el subgrafo es de otro médico (lo abre el curador): solo se ve. */
   protected readonly ajeno = computed(() => {
     const s = this.subgrafo();
     return s !== null && esAjeno(s.autorId, this.sesion.usuario());
@@ -126,9 +126,9 @@ export class LienzoComponent implements OnInit {
     const base = this.estadoBase();
     return estado !== 'PUBLICADO' || (base !== null && base !== 'PUBLICADO');
   });
-  /** True si el supervisor autor puede publicar directamente el subgrafo y sus reglas. */
+  /** True si el curador autor puede publicar directamente el subgrafo y sus reglas. */
   protected readonly puedePublicar = computed(
-    () => this.esSupervisor() && !this.ajeno() && !this.enRevision() && this.puedeEnviar()
+    () => this.esCurador() && !this.ajeno() && !this.enRevision() && this.puedeEnviar()
   );
   /** Avisos que vienen de las reglas (referencias a nodos del lienzo que ya no existen). */
   protected readonly avisosReglas = computed(
@@ -479,7 +479,7 @@ export class LienzoComponent implements OnInit {
         this.enviando.set(false);
         this.mostrarEnviar.set(false);
         this.cerrarPanel();
-        this.avisar('Enviado a revisión: un supervisor lo revisará antes de publicarlo.');
+        this.avisar('Enviado a revisión: un curador lo revisará antes de publicarlo.');
       },
       error: e => {
         this.enviando.set(false);

@@ -100,7 +100,7 @@ export class AutoriaService {
   }
 
   /**
-   * Envía el subgrafo (y su base de reglas) a revisión: un supervisor lo
+   * Envía el subgrafo (y su base de reglas) a revisión: un curador lo
    * aprueba, y así se publica, o lo rechaza con un comentario. Si hay avisos
    * bloqueantes, responde 422 con ellos.
    */
@@ -114,16 +114,16 @@ export class AutoriaService {
   }
 
   /**
-   * Publica directamente el subgrafo y su base de reglas. Solo el supervisor
+   * Publica directamente el subgrafo y su base de reglas. Solo el curador
    * autor; no pasa por revisión. Si hay avisos bloqueantes, responde 422 con ellos.
    */
   publicar(id: number): Observable<SubgrafoDTO> {
     return this.http.post<SubgrafoDTO>(`${this.base}/subgrafos/${id}/publicar`, {});
   }
 
-  // --- Revisión del supervisor ----------------------------------------------
+  // --- Revisión del curador ----------------------------------------------
 
-  /** Revisiones pendientes de otros autores (solo supervisor). */
+  /** Revisiones pendientes de otros autores (solo curador). */
   listarRevisiones(): Observable<ResumenSubgrafoDTO[]> {
     return this.http.get<ResumenSubgrafoDTO[]>(`${this.base}/revisiones`);
   }
@@ -138,7 +138,7 @@ export class AutoriaService {
     return this.http.post<SubgrafoDTO>(`${this.base}/subgrafos/${id}/rechazar`, { comentario });
   }
 
-  /** Despublica el subgrafo y su base de reglas (solo supervisor). */
+  /** Despublica el subgrafo y su base de reglas (solo curador). */
   despublicar(id: number): Observable<SubgrafoDTO> {
     return this.http.post<SubgrafoDTO>(`${this.base}/subgrafos/${id}/despublicar`, {});
   }

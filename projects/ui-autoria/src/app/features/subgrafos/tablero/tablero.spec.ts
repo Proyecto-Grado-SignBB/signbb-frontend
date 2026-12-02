@@ -170,17 +170,17 @@ describe('TableroComponent: cada médico ve solo sus subgrafos', () => {
   let el: HTMLElement;
   let http: HttpTestingController;
 
-  const PROPIO: ResumenSubgrafoDTO = { ...BORRADOR, id: 1, nombre: 'Fiebre', autorId: 99, autor: 'Dr. Supervisor', nodos: 3 };
+  const PROPIO: ResumenSubgrafoDTO = { ...BORRADOR, id: 1, nombre: 'Fiebre', autorId: 99, autor: 'Dr. Curador', nodos: 3 };
   const DE_ANA: ResumenSubgrafoDTO = { ...BORRADOR, id: 2, nombre: 'Ictericia', autorId: 7, autor: 'Dra. Ana Médica', nodos: 5 };
   const DE_BETO_EN_REVISION: ResumenSubgrafoDTO = {
     ...BORRADOR, id: 3, nombre: 'Respiración', autorId: 8, autor: 'Dr. Beto Médico', estado: 'EN_REVISION', nodos: 4
   };
 
-  function ingresarComo(id: number, rol: 'MEDICO' | 'MEDICO_SUPERVISOR'): void {
+  function ingresarComo(id: number, rol: 'MEDICO' | 'MEDICO_CURADOR'): void {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id, nombre: 'Dr. Supervisor', correo: 's@signbb.local', rol, institucion: 'SignBB', activo: true }
+      usuario: { id, nombre: 'Dr. Curador', correo: 's@signbb.local', rol, institucion: 'SignBB', activo: true }
     }));
   }
 
@@ -203,8 +203,8 @@ describe('TableroComponent: cada médico ve solo sus subgrafos', () => {
     localStorage.removeItem(CLAVE_SESION_AUTORIA);
   });
 
-  it('el supervisor no ve los subgrafos de otros médicos', () => {
-    ingresarComo(99, 'MEDICO_SUPERVISOR');
+  it('el curador no ve los subgrafos de otros médicos', () => {
+    ingresarComo(99, 'MEDICO_CURADOR');
     cargar([PROPIO, DE_ANA, DE_BETO_EN_REVISION]);
 
     expect(el.querySelectorAll('.graph-card').length).toBe(1);

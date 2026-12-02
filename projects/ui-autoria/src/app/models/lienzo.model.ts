@@ -15,7 +15,7 @@ export type Desenlace = 'RECOMENDACION' | 'CONSULTA_MEDICA' | 'URGENCIA';
 
 /**
  * Estado de un borrador respecto a lo que ve la cuidadora. `EN_REVISION`: el
- * médico lo envió y espera que un supervisor lo apruebe (y así se publica) o
+ * médico lo envió y espera que un curador lo apruebe (y así se publica) o
  * lo rechace con un comentario; mientras tanto no se edita.
  */
 export type EstadoBorrador = 'BORRADOR' | 'PUBLICADO' | 'CAMBIOS_SIN_PUBLICAR' | 'EN_REVISION';
@@ -92,7 +92,7 @@ export interface ResumenSubgrafoDTO {
   nodos: number;
   actualizadoEn: string;
   publicadoEn: string | null;
-  /** Comentario del supervisor si rechazó la última revisión. */
+  /** Comentario del curador si rechazó la última revisión. */
   comentarioRevision: string | null;
   /** Cuándo se envió a revisión por última vez. */
   enviadoRevisionEn: string | null;
@@ -119,7 +119,7 @@ export interface SubgrafoDTO {
   publicadoEn: string | null;
   /** Hay una copia de lo publicado a la que se puede volver con «Descartar cambios». */
   puedeDescartar: boolean;
-  /** Comentario del supervisor si rechazó la última revisión; se borra al volver a enviar. */
+  /** Comentario del curador si rechazó la última revisión; se borra al volver a enviar. */
   comentarioRevision: string | null;
   /** Cuándo se aprobó o rechazó la última revisión. */
   revisadoEn: string | null;

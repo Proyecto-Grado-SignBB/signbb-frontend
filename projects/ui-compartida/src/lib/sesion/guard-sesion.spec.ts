@@ -39,12 +39,12 @@ describe('guardSesion', () => {
 
   it('con otro rol lleva al ingreso con motivo=rol', () => {
     localStorage.setItem(CLAVE, JSON.stringify(sesionDePrueba('PADRE')));
-    expect(url(ejecutar('MEDICO', 'MEDICO_SUPERVISOR'))).toBe('/ingresar?motivo=rol');
+    expect(url(ejecutar('MEDICO', 'MEDICO_CURADOR'))).toBe('/ingresar?motivo=rol');
   });
 
   it('con el rol correcto deja pasar', () => {
-    localStorage.setItem(CLAVE, JSON.stringify(sesionDePrueba('MEDICO_SUPERVISOR')));
-    expect(ejecutar('MEDICO', 'MEDICO_SUPERVISOR')).toBeTrue();
+    localStorage.setItem(CLAVE, JSON.stringify(sesionDePrueba('MEDICO_CURADOR')));
+    expect(ejecutar('MEDICO', 'MEDICO_CURADOR')).toBeTrue();
   });
 
   it('sin roles basta con tener sesión', () => {

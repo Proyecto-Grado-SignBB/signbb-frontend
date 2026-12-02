@@ -9,8 +9,8 @@ import { ROLES_AUTORIA } from '../../core/sesion/sesion';
 export const MENSAJE_CUENTA_FAMILIA = 'Esta cuenta es de familia; usa la app de consulta.';
 
 /**
- * Ingreso de médicos y supervisores con correo y contraseña. No hay registro:
- * las cuentas clínicas las crea un supervisor. Al ingresar vuelve a la ruta
+ * Ingreso de médicos y curadores con correo y contraseña. No hay registro:
+ * las cuentas clínicas las crea un curador. Al ingresar vuelve a la ruta
  * de `?volver=` o al tablero. Una cuenta de padre se rechaza y se cierra.
  */
 @Component({

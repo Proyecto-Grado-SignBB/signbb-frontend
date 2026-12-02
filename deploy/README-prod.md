@@ -65,7 +65,7 @@ Editar `.env`:
 - `SIGNBB_CORS_ORIGENES`: exactamente
   `https://consulta.<dominio>,https://autoria.<dominio>`.
 - `SIGNBB_DB_CONTRASENA`, `SIGNBB_JWT_SECRETO` y
-  `SIGNBB_SUPERVISOR_CONTRASENA`: valores generados con
+  `SIGNBB_CURADOR_CONTRASENA`: valores generados con
   `openssl rand -base64 48` (JWT) o `openssl rand -base64 24` (contraseñas).
 - `SIGNBB_MEDIA_ACCESS_KEY`: `openssl rand -hex 16` (sin `/`, `+` ni `=`,
   porque forma parte de la cadena de credenciales SigV4).
@@ -79,7 +79,7 @@ Editar `.env`:
 - Si se usa el seed de demo, cambiar sus contraseñas.
 
 El backend no arranca en producción si conserva el secreto JWT, la contraseña
-del supervisor o las claves de Silo de ejemplo, o si Swagger o el registro SQL
+del curador o las claves de Silo de ejemplo, o si Swagger o el registro SQL
 siguen activos.
 
 ## Primer arranque
@@ -205,7 +205,7 @@ Prueba funcional mínima:
 - instalarla y comprobar el service worker en DevTools → Application;
 - iniciar sesión como padre, iniciar un recorrido y responder una pregunta;
 - iniciar sesión como médico en `autoria.<dominio>`;
-- iniciar sesión como supervisor y abrir la revisión;
+- iniciar sesión como curador y abrir la revisión;
 - subir y recuperar una imagen de pregunta.
 
 ## Operación

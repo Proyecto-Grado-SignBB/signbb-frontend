@@ -88,7 +88,7 @@ Cuentas de desarrollo:
 
 - Médico: `medico.ejemplo@signbb.local` / `Medico123`.
 - Padre: `padre.ejemplo@signbb.local` / `Padre123`.
-- Supervisor: `supervisor@signbb.local` / `Supervisor123`.
+- Curador: `curador@signbb.local` / `Curador123`.
 
 El detalle de usuarios, grafos, reglas y comandos está en
 `signbb-backend/docs/entorno-pruebas/entorno-pruebas.md` (workspace).

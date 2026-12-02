@@ -35,7 +35,7 @@ import {
 import { PanelNodoLecturaComponent } from './panel-nodo-lectura/panel-nodo-lectura';
 
 /**
- * Detalle de una revisión: el supervisor ve el grafo completo y la base de
+ * Detalle de una revisión: el curador ve el grafo completo y la base de
  * reglas del subgrafo, siempre en dos pestañas, y decide si lo aprueba (y se
  * publica) o lo rechaza con un comentario.
  */
@@ -94,7 +94,7 @@ export class DetalleRevisionComponent implements OnInit {
   protected readonly despublicando = signal(false);
   protected readonly errorDespublicar = signal<string | null>(null);
 
-  /** True si el subgrafo fue creado por el supervisor actual. */
+  /** True si el subgrafo fue creado por el curador actual. */
   protected readonly esPropio = computed(() => {
     const s = this.subgrafo();
     const usuario = this.sesion.usuario();

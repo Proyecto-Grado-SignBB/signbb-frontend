@@ -3,7 +3,7 @@ import { Injectable, InjectionToken, computed, inject, signal } from '@angular/c
 import { Observable, tap } from 'rxjs';
 
 /** Rol de una cuenta, como lo devuelve el back. */
-export type Rol = 'PADRE' | 'MEDICO' | 'MEDICO_SUPERVISOR';
+export type Rol = 'PADRE' | 'MEDICO' | 'MEDICO_CURADOR';
 
 /** Cuenta de la sesión abierta (`UsuarioDTO` del back). */
 export interface UsuarioSesion {
@@ -165,6 +165,10 @@ export class SesionService {
       try {
         const sesion = JSON.parse(texto) as Sesion;
         if (sesion?.token && sesion.usuario && !vencida(sesion)) {
+          // Sesiones guardadas antes de que el rol se llamara MEDICO_CURADOR.
+          if ((sesion.usuario.rol as string) === 'MEDICO_SUPERVISOR') {
+            sesion.usuario.rol = 'MEDICO_CURADOR';
+          }
           return sesion;
         }
       } catch {

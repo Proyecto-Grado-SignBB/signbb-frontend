@@ -114,7 +114,7 @@ describe('EditorReglasComponent: base de otro médico', () => {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id: 99, nombre: 'Dr. Supervisor', correo: 's@signbb.local', rol: 'MEDICO_SUPERVISOR', institucion: 'SignBB', activo: true }
+      usuario: { id: 99, nombre: 'Dr. Curador', correo: 's@signbb.local', rol: 'MEDICO_CURADOR', institucion: 'SignBB', activo: true }
     }));
     TestBed.configureTestingModule({
       imports: [EditorReglasComponent],
@@ -133,7 +133,7 @@ describe('EditorReglasComponent: base de otro médico', () => {
     localStorage.removeItem(CLAVE_SESION_AUTORIA);
   });
 
-  it('el supervisor recorre las reglas sin poder editarlas', async () => {
+  it('el curador recorre las reglas sin poder editarlas', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/reglas/3', EditorReglasComponent);
     http.expectOne(`${BASE}/bases/3`).flush(DE_ANA);

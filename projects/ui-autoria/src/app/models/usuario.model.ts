@@ -15,6 +15,6 @@ export interface NuevoUsuarioRequest {
   nombre: string;
   correo: string;
   contrasena: string;
-  rol: 'MEDICO' | 'MEDICO_SUPERVISOR';
+  rol: 'MEDICO' | 'MEDICO_CURADOR';
   institucion?: string;
 }

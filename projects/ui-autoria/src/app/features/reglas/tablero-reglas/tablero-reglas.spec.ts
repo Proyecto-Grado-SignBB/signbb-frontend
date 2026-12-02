@@ -26,11 +26,11 @@ describe('TableroReglasComponent', () => {
   let el: HTMLElement;
   let http: HttpTestingController;
 
-  function ingresarComo(id: number, rol: 'MEDICO' | 'MEDICO_SUPERVISOR'): void {
+  function ingresarComo(id: number, rol: 'MEDICO' | 'MEDICO_CURADOR'): void {
     localStorage.setItem(CLAVE_SESION_AUTORIA, JSON.stringify({
       token: 'token-de-prueba',
       expiraEn: new Date(Date.now() + 3_600_000).toISOString(),
-      usuario: { id, nombre: 'Dr. Supervisor', correo: 's@signbb.local', rol, institucion: 'SignBB', activo: true }
+      usuario: { id, nombre: 'Dr. Curador', correo: 's@signbb.local', rol, institucion: 'SignBB', activo: true }
     }));
   }
 
@@ -53,9 +53,9 @@ describe('TableroReglasComponent', () => {
     localStorage.removeItem(CLAVE_SESION_AUTORIA);
   });
 
-  it('el supervisor no ve las bases de otros médicos', () => {
-    ingresarComo(99, 'MEDICO_SUPERVISOR');
-    cargar([base(1, 'Mías', 99, 'Dr. Supervisor'), base(2, 'De Ana', 7, 'Dra. Ana Médica')], []);
+  it('el curador no ve las bases de otros médicos', () => {
+    ingresarComo(99, 'MEDICO_CURADOR');
+    cargar([base(1, 'Mías', 99, 'Dr. Curador'), base(2, 'De Ana', 7, 'Dra. Ana Médica')], []);
 
     expect(el.querySelectorAll('.base-card').length).toBe(1);
     expect(el.textContent).toContain('Mías');
@@ -65,7 +65,7 @@ describe('TableroReglasComponent', () => {
   });
 
   it('una base nueva solo se puede asociar a los subgrafos propios', () => {
-    ingresarComo(99, 'MEDICO_SUPERVISOR');
+    ingresarComo(99, 'MEDICO_CURADOR');
     cargar([], [subgrafo(1, 'Fiebre', 99), subgrafo(2, 'Ictericia de Ana', 7)]);
 
     [...el.querySelectorAll<HTMLButtonElement>('button')].find(b => b.textContent?.includes('Crear una base'))!.click();
@@ -77,7 +77,7 @@ describe('TableroReglasComponent', () => {
 
   it('un médico también ve solo sus bases', () => {
     ingresarComo(99, 'MEDICO');
-    cargar([base(1, 'Mías', 99, 'Dr. Supervisor'), base(2, 'De Ana', 7, 'Dra. Ana Médica')], []);
+    cargar([base(1, 'Mías', 99, 'Dr. Curador'), base(2, 'De Ana', 7, 'Dra. Ana Médica')], []);
 
     expect(el.querySelectorAll('.base-card').length).toBe(1);
     expect(el.textContent).toContain('Mías');

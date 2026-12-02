@@ -2,15 +2,15 @@ import { Routes } from '@angular/router';
 import { guardSesion } from 'ui-compartida';
 import { ROLES_AUTORIA } from './core/sesion/sesion';
 
-/** Solo médicos y supervisores; sin sesión lleva a `/ingresar`. */
+/** Solo médicos y curadores; sin sesión lleva a `/ingresar`. */
 const soloMedicos = guardSesion(...ROLES_AUTORIA);
 
-/** Solo el médico supervisor: revisión y administración de personal. */
-const soloSupervisor = guardSesion('MEDICO_SUPERVISOR');
+/** Solo el médico curador: revisión y administración de personal. */
+const soloCurador = guardSesion('MEDICO_CURADOR');
 
 /**
  * Rutas de la app: ingreso, tablero de subgrafos, lienzo de un subgrafo,
- * tablero y editor de reglas, revisión y personal (solo supervisor) y perfil.
+ * tablero y editor de reglas, revisión y personal (solo curador) y perfil.
  * Todas menos el ingreso piden sesión clínica. Cada pantalla se carga de forma
  * diferida; cualquier ruta desconocida redirige al tablero de subgrafos.
  */
@@ -42,18 +42,18 @@ export const routes: Routes = [
   },
   {
     path: 'revision',
-    canActivate: [soloSupervisor],
+    canActivate: [soloCurador],
     loadComponent: () => import('./features/revision/revision').then(m => m.RevisionComponent)
   },
   {
     path: 'revision/:id',
-    canActivate: [soloSupervisor],
+    canActivate: [soloCurador],
     loadComponent: () => import('./features/revision/detalle-revision/detalle-revision')
       .then(m => m.DetalleRevisionComponent)
   },
   {
     path: 'personal',
-    canActivate: [soloSupervisor],
+    canActivate: [soloCurador],
     loadComponent: () => import('./features/personal/personal').then(m => m.PersonalComponent)
   },
   {
